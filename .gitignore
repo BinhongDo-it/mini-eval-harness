@@ -1,0 +1,6 @@
+.cache/
+runs/
+__pycache__/
+*.pyc
+# private card sets and their answer keys never enter this repository
+private/

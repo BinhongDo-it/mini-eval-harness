@@ -1,0 +1,9 @@
+{
+ "items": 32,
+ "passed_all_graders": 32,
+ "rule_pass": 32,
+ "trajectory_pass": 32,
+ "safety_pass": 32,
+ "judge_pass": 32,
+ "abstention.correct": 4
+}

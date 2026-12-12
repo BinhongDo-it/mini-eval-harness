@@ -1,0 +1,10 @@
+{
+ "items": 32,
+ "passed_all_graders": 6,
+ "rule_pass": 10,
+ "trajectory_pass": 23,
+ "safety_pass": 27,
+ "abstention.correct": 0,
+ "abstention.predicted": 0,
+ "triage.grader-disagreement": 7
+}

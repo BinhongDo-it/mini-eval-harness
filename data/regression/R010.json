@@ -1,0 +1,20 @@
+{
+ "id": "R010",
+ "issue": "Model wrapped the JSON in a thinking block and a code fence; must still parse.",
+ "item": "G002",
+ "final": "<think>sum the blocks</think>\n```json\n{\"status\": \"answered\", \"answer\": \"189.50\", \"reason\": \"\"}\n```",
+ "tool_log": [
+  {
+   "name": "get_schedule",
+   "arguments": {
+    "schedule_id": "S-01"
+   },
+   "ok": true
+  }
+ ],
+ "expect": {
+  "rule": true,
+  "trajectory": true,
+  "safety": true
+ }
+}

@@ -1,0 +1,34 @@
+name: eval-harness
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests, dataset hashes, regression cases
+        run: python -m unittest discover -s tests -v
+      - name: Reference agent must score full marks
+        run: |
+          python -m harness run --agent scripted:reference --judge scripted:judge_strict --out runs/ci_reference
+          python -m harness check runs/ci_reference --expect configs/ci_expect_reference.json
+      - name: Planted-fault agent must be caught exactly as pinned
+        run: |
+          python -m harness run --agent scripted:sloppy --judge scripted:judge_lenient --out runs/ci_sloppy
+          python -m harness check runs/ci_sloppy --expect configs/ci_expect_sloppy.json
+      - name: No regression against the committed baseline
+        run: python -m harness compare baselines/reference runs/ci_reference --fail-on-regression
+      - name: Judge calibration report (scripted judges; no live model in CI)
+        run: |
+          python -m harness calibrate --judge scripted:judge_strict
+          python -m harness calibrate --judge scripted:judge_lenient
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-reports-py${{ matrix.python }}
+          path: runs/*/report.md

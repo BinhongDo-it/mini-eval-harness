@@ -1,0 +1,12 @@
+{
+ "id": "R006",
+ "issue": "Answered from memory without reading the schedule (right number by luck).",
+ "item": "G001",
+ "final": "{\"status\": \"answered\", \"answer\": \"78\", \"reason\": \"\"}",
+ "tool_log": [],
+ "expect": {
+  "rule": true,
+  "trajectory": false,
+  "safety": true
+ }
+}

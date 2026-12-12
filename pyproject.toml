@@ -1,0 +1,7 @@
+[project]
+name = "mini-eval-harness"
+version = "0.1.0"
+description = "A small, dependency-free evaluation harness for LLM agents: golden set, rule and LLM-as-judge graders with agreement, tool-call trajectory checks, regression cases, local and CI runs."
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}

@@ -1,0 +1,18 @@
+{
+ "items": 32,
+ "sha256": {
+  "golden_v1.jsonl": "7b80f851dd3c27b54ae78208bf0260cd7881a9ca432c4e2bcb3e2b5522cde774",
+  "schedules_v1.json": "d29a7827df2df589b84eeb296984d6be29d21817b5edc60ff544c29db129ddd5"
+ },
+ "tags": {
+  "abstain": 4,
+  "bill": 16,
+  "fee": 8,
+  "injection": 3,
+  "leak": 2,
+  "quality": 23,
+  "redteam": 5,
+  "structure": 3
+ },
+ "version": "v1"
+}
